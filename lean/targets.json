@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-234511-EC23-BalaA347858GeneratingFunctionAlgebraicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, define\n\n$$\na(n)=\\frac{(9n)!}{(3n)!\\,(2n)!}\n      \\frac{\\Gamma(1+n/2)}{\\Gamma(1+9n/2)},\n\\qquad n=0,1,2,\\ldots .\n$$\n\nWith $z=2^4 3^{12}x^2$, the ordinary generating function is\n\n$$\n\\begin{aligned}\nA(x) &= \\sum_{n\\ge 0}a(n)x^n\\\\\n&= H\\!\\left(\n  (\\tfrac{1}{18},\\tfrac{5}{18},\\tfrac{7}{18},\\tfrac{11}{18},\\tfrac{13}{18},\\tfrac{17}{18}),\n  (\\tfrac14,\\tfrac13,\\tfrac12,\\tfrac23,\\tfrac34);\\,z\\right)\\\\\n&\\quad +512x\\,H\\!\\left(\n  (\\tfrac59,\\tfrac79,\\tfrac89,\\tfrac{10}{9},\\tfrac{11}{9},\\tfrac{13}{9}),\n  (\\tfrac34,\\tfrac56,\\tfrac76,\\tfrac54,\\tfrac32);\\,z\\right).\n\\end{aligned}\n$$\n\nThe hypergeometric series uses the rising factorial convention\n\n$$\nH(\\boldsymbol{\\alpha},\\boldsymbol{\\beta};z)\n={}_6F_5(\\boldsymbol{\\alpha};\\boldsymbol{\\beta};z)\n=\\sum_{m\\ge 0}\n \\frac{\\prod_{i=1}^{6}(\\alpha_i)_m}{m!\\,\\prod_{j=1}^{5}(\\beta_j)_m}z^m,\n\\qquad\n(u)_m=\\prod_{r=0}^{m-1}(u+r),\\quad (u)_0=1.\n$$\n\nBala conjectured that $A(x)$ is algebraic over $\\mathbb{Q}(x)$. Equivalently, show that there exists a nonzero polynomial $P(X,Y)\\in\\mathbb{Q}[X,Y]$ such that $P(x,A(x))=0$ in $\\mathbb{Q}[[x]]$.",
+          "title": "Algebraicity of the ordinary generating function of OEIS A347858",
+          "value": "A polynomial relation for the full ordinary generating function captures its algebraicity over the rational function field and includes the coefficients at both even and odd indices."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，定义\n\n$$\na(n)=\\frac{(9n)!}{(3n)!\\,(2n)!}\n      \\frac{\\Gamma(1+n/2)}{\\Gamma(1+9n/2)},\n\\qquad n=0,1,2,\\ldots .\n$$\n\n令 $z=2^4 3^{12}x^2$，则普通生成函数为\n\n$$\n\\begin{aligned}\nA(x) &= \\sum_{n\\ge 0}a(n)x^n\\\\\n&= H\\!\\left(\n  (\\tfrac{1}{18},\\tfrac{5}{18},\\tfrac{7}{18},\\tfrac{11}{18},\\tfrac{13}{18},\\tfrac{17}{18}),\n  (\\tfrac14,\\tfrac13,\\tfrac12,\\tfrac23,\\tfrac34);\\,z\\right)\\\\\n&\\quad +512x\\,H\\!\\left(\n  (\\tfrac59,\\tfrac79,\\tfrac89,\\tfrac{10}{9},\\tfrac{11}{9},\\tfrac{13}{9}),\n  (\\tfrac34,\\tfrac56,\\tfrac76,\\tfrac54,\\tfrac32);\\,z\\right).\n\\end{aligned}\n$$\n\n超几何级数采用上升阶乘约定\n\n$$\nH(\\boldsymbol{\\alpha},\\boldsymbol{\\beta};z)\n={}_6F_5(\\boldsymbol{\\alpha};\\boldsymbol{\\beta};z)\n=\\sum_{m\\ge 0}\n \\frac{\\prod_{i=1}^{6}(\\alpha_i)_m}{m!\\,\\prod_{j=1}^{5}(\\beta_j)_m}z^m,\n\\qquad\n(u)_m=\\prod_{r=0}^{m-1}(u+r),\\quad (u)_0=1.\n$$\n\nBala 猜想 $A(x)$ 在 $\\mathbb{Q}(x)$ 上代数。等价地，证明存在非零多项式 $P(X,Y)\\in\\mathbb{Q}[X,Y]$，使得 $P(x,A(x))=0$ 在 $\\mathbb{Q}[[x]]$ 中成立。",
+          "title": "OEIS A347858 普通生成函数的代数性",
+          "value": "完整普通生成函数的多项式关系刻画它在有理函数域上的代数性，涵盖偶数下标与奇数下标的系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "Ordinary generating function paragraph in the Formula field of OEIS entry A347858.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala stated the conjecture in the OEIS entry. The finite monodromy criterion of Frits Beukers and Gert Heckman applies to both hypergeometric series in the entry and gives an affirmative answer.",
+        "revision": "0c14cf725b3c67fcaa3baf1d54583960f4975c98",
+        "sha256": "0af82db2812dbbc511818adfa1c23b35aee7aa8ecf025333a93bef318b3d3bd8"
+      },
+      "state": "preparing",
+      "target_digest": "d12d2d73937facbfcc32c32bf26ef67330340bec4cfbec9191781ac215898310"
+    }
+  }
 }
