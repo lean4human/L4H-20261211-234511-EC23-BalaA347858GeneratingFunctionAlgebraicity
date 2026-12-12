@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The factorial ratio starts at one at index zero and equals five hundred and twelve at index one. These are the two starting coefficients of the Lean branches.",
+      "clause": "gamma-sequence",
+      "conclusion": "The Gamma recurrence gives the same step of two coefficient ratios as the hypergeometric formulas. The two starting coefficients agree, so the constructor represents the given sequence at every index.",
+      "definitions": "The source ratio uses the factorials at nine, three and two times the index and the Gamma values at one plus the two half-indices. The Lean coefficients use the equal rational parity formulas from the source.",
+      "dependencies": "The coefficient comparison uses the Gamma recurrence on positive inputs and cancellation of rising linear factors. The Lean target constructs the resulting rational coefficients directly.",
+      "hypotheses": "All Gamma arguments in the source are positive at natural indices. The ratio is defined throughout the domain, and the target imposes no extra divisibility or integrality condition.",
+      "nonvacuity": "The factorial and Gamma denominators are positive on the source domain, and both Lean branches have positive denominators and nonzero starting coefficients.",
+      "quantifiers": "The sequence is defined at every natural index. The coefficient constructor takes every such index, and the parity branches exhaust the domain.",
+      "scope_and_credit": "The sequence definition is in Bala’s OEIS entry name and its fractional factorial convention is in the Comments field. Both refer to the full sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero uses the even branch with quotient zero, and index one uses the odd branch with quotient zero. Both are within the source domain.",
+      "clause": "formal-domain",
+      "conclusion": "The algebraicity assertion is made for the rational formal series built at those indices. The Gamma description and its rational coefficient formulas specify the same series.",
+      "definitions": "The source Gamma convention explains the coefficients. The Lean series has rational coefficients and uses natural number quotient and remainder to select the two explicit formulas.",
+      "dependencies": "This clause uses rational numbers, natural indices and formal power series. The coefficient formulas incorporate the source Gamma convention through the equality of their parity recurrences.",
+      "hypotheses": "The hypotheses prescribe a rational formal power series and nonnegative indices. No analytic convergence or separate integer-valuedness hypothesis is used.",
+      "nonvacuity": "The constructor defines a rational coefficient at each natural index, and its constant coefficient is one, giving a well-defined nonzero series.",
+      "quantifiers": "The natural coefficient index includes zero and has no upper bound. The formal variable is fixed as the indeterminate of the power series.",
+      "scope_and_credit": "The zero offset and fractional factorial convention come from the Offset and Comments fields. The formal setting explicates Bala’s ordinary generating function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero every rising product is an empty product equal to one, and zero factorial is one. Both hypergeometric series start at one.",
+      "clause": "hypergeometric-coefficient",
+      "conclusion": "The coefficient function is the displayed hypergeometric summand coefficient before multiplication by the power of its argument.",
+      "definitions": "The Lean rising product ranges from zero through the index minus one. The coefficient divides the product over upper parameters by the factorial and the product over lower parameters.",
+      "dependencies": "The Lean definition uses rational multiplication and division, natural factorial and finite products. These give the standard series at the specified rational parameters.",
+      "hypotheses": "The two actual lower parameter lists are strictly positive, so every lower rising factor and each factorial used in a denominator are nonzero.",
+      "nonvacuity": "Each parameter in the displayed lists is positive and each coefficient is defined, including both empty products at index zero.",
+      "quantifiers": "The expansion uses every natural hypergeometric index. Each coefficient takes the product over six upper and five lower parameters.",
+      "scope_and_credit": "This clause expands the hypergeometric notation from Bala’s Formula field and supplies its coefficient convention explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is one and the coefficient of the first power is five hundred and twelve. The same formulas govern all higher even and odd exponents.",
+      "clause": "full-ordinary-generating-function",
+      "conclusion": "At an even exponent the coefficient comes from the first series at the half-index. At an odd exponent it comes from the second series at the floor of the half-index multiplied by five hundred and twelve.",
+      "definitions": "The two exact upper and lower lists are those in the Formula field. The rational scale is two to the fourth power times three to the twelfth power, and the odd prefactor is five hundred and twelve times the variable.",
+      "dependencies": "The formal substitution multiplies each hypergeometric coefficient by the corresponding power of the scale. The additional odd factor shifts the exponent by one.",
+      "hypotheses": "The substitution has zero constant term and works formally. All specified lower parameters are positive, so neither hypergeometric definition requires a pole exception.",
+      "nonvacuity": "Both parity branches contribute nonzero coefficients, and together they define one formal power series across the entire sequence.",
+      "quantifiers": "The ordinary generating function uses every natural exponent. The even and odd branches run over every natural half-index after taking the quotient by two.",
+      "scope_and_credit": "The OGF paragraph in Bala’s Formula field gives both series, their common substitution and the odd prefactor. The assertion covers their sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The relation is equality of formal series including the constant term. A nonzero constant polynomial cannot satisfy that equality.",
+      "clause": "algebraicity",
+      "conclusion": "A nonzero polynomial relation over the rational function field can be cleared of denominators. Conversely a nonzero bivariate rational polynomial stays nonzero as a polynomial over the rational function field, giving the stated algebraicity equivalence.",
+      "definitions": "The outer polynomial uses the second indeterminate and its coefficient polynomials use the first. The inner evaluation sends the first to the formal variable, and the outer evaluation sends the second to the generating function.",
+      "dependencies": "The witness uses iterated polynomials and evaluation into rational formal power series. The equivalence uses the rational function field embedded in the formal Laurent series field.",
+      "hypotheses": "The coefficient field is the rationals and the series identity is formal. Nonzeroness of the polynomial is an explicit condition on the witness.",
+      "nonvacuity": "The indeterminate gives an injection of rational polynomials into the formal series and hence of rational functions into formal Laurent series. The nonzero witness condition excludes the identically zero polynomial.",
+      "quantifiers": "The target existentially quantifies one nonzero polynomial over the rationals in two indeterminates for the entire specified series.",
+      "scope_and_credit": "Bala conjectured this direction for the whole ordinary generating function in the Formula field. The separate entry paragraphs pose the integrality and supercongruence conjectures.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "05673d8a081ca0608cb4c3844528fbbe392581c20a5da61ce72b6d7ef847cefe",
+  "repository": "lean4human/L4H-20261211-234511-EC23-BalaA347858GeneratingFunctionAlgebraicity",
+  "reviewer_operation": "site-review-MfhjHe2lNavEIaey5YhXW3AxbO8uOMgzfvGbPTGRvzo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript includes the sequence definition, the zero starting index, the Gamma convention, both complete hypergeometric parameter lists and the exact positive algebraicity claim in Bala’s OGF paragraph. The Lean target builds all coefficients of that series and requires a nonzero polynomial relation after clearing denominators. The entry separately states an integrality conjecture in Comments and a supercongruence conjecture in the Formula field.",
+  "source_digest": "0af82db2812dbbc511818adfa1c23b35aee7aa8ecf025333a93bef318b3d3bd8",
+  "target_id": "proposition"
+}

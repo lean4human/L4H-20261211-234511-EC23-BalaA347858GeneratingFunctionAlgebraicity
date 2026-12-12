@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $n$, define\n\n$$\na(n)=\\frac{(9n)!}{(3n)!\\,(2n)!}\n      \\frac{\\Gamma(1+n/2)}{\\Gamma(1+9n/2)},\n\\qquad n=0,1,2,\\ldots .\n$$",
+      "id": "gamma-sequence",
+      "lean_fragment": "  let A : PowerSeries ℚ := PowerSeries.mk fun n =>\n    let m := n / 2\n    if n % 2 = 0 then\n      hypergeomCoeff [1 / 18, 5 / 18, 7 / 18, 11 / 18, 13 / 18, 17 / 18]\n        [1 / 4, 1 / 3, 1 / 2, 2 / 3, 3 / 4] m * scale ^ m\n    else\n      512 * hypergeomCoeff [5 / 9, 7 / 9, 8 / 9, 10 / 9, 11 / 9, 13 / 9]\n        [3 / 4, 5 / 6, 7 / 6, 5 / 4, 3 / 2] m * scale ^ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The series are formal power series over the rationals. Every sequence index is a nonnegative integer, including zero. The gamma function defines fractional factorials by $t!=\\Gamma(1+t)$.",
+      "id": "formal-domain",
+      "lean_fragment": "  let A : PowerSeries ℚ := PowerSeries.mk fun n =>\n    let m := n / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The hypergeometric series uses the rising factorial convention\n\n$$\nH(\\boldsymbol{\\alpha},\\boldsymbol{\\beta};z)\n={}_6F_5(\\boldsymbol{\\alpha};\\boldsymbol{\\beta};z)\n=\\sum_{m\\ge 0}\n \\frac{\\prod_{i=1}^{6}(\\alpha_i)_m}{m!\\,\\prod_{j=1}^{5}(\\beta_j)_m}z^m,\n\\qquad\n(u)_m=\\prod_{r=0}^{m-1}(u+r),\\quad (u)_0=1.\n$$",
+      "id": "hypergeometric-coefficient",
+      "lean_fragment": "  let rising : ℚ → ℕ → ℚ := fun a n =>\n    Finset.prod (Finset.range n) (fun k => a + (k : ℚ))\n  let hypergeomCoeff : List ℚ → List ℚ → ℕ → ℚ := fun upper lower n =>\n    (upper.map (fun a => rising a n)).prod /\n      ((Nat.factorial n : ℚ) * (lower.map (fun b => rising b n)).prod)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $z=2^4 3^{12}x^2$, the ordinary generating function is\n\n$$\n\\begin{aligned}\nA(x) &= \\sum_{n\\ge 0}a(n)x^n\\\\\n&= H\\!\\left(\n  (\\tfrac{1}{18},\\tfrac{5}{18},\\tfrac{7}{18},\\tfrac{11}{18},\\tfrac{13}{18},\\tfrac{17}{18}),\n  (\\tfrac14,\\tfrac13,\\tfrac12,\\tfrac23,\\tfrac34);\\,z\\right)\\\\\n&\\quad +512x\\,H\\!\\left(\n  (\\tfrac59,\\tfrac79,\\tfrac89,\\tfrac{10}{9},\\tfrac{11}{9},\\tfrac{13}{9}),\n  (\\tfrac34,\\tfrac56,\\tfrac76,\\tfrac54,\\tfrac32);\\,z\\right).\n\\end{aligned}\n$$",
+      "id": "full-ordinary-generating-function",
+      "lean_fragment": "  let scale : ℚ := 2 ^ 4 * 3 ^ 12\n  let A : PowerSeries ℚ := PowerSeries.mk fun n =>\n    let m := n / 2\n    if n % 2 = 0 then\n      hypergeomCoeff [1 / 18, 5 / 18, 7 / 18, 11 / 18, 13 / 18, 17 / 18]\n        [1 / 4, 1 / 3, 1 / 2, 2 / 3, 3 / 4] m * scale ^ m\n    else\n      512 * hypergeomCoeff [5 / 9, 7 / 9, 8 / 9, 10 / 9, 11 / 9, 13 / 9]\n        [3 / 4, 5 / 6, 7 / 6, 5 / 4, 3 / 2] m * scale ^ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bala conjectured that $A(x)$ is algebraic over $\\mathbb{Q}(x)$. Equivalently, show that there exists a nonzero polynomial $P(X,Y)\\in\\mathbb{Q}[X,Y]$ such that $P(x,A(x))=0$ in $\\mathbb{Q}[[x]]$.",
+      "id": "algebraicity",
+      "lean_fragment": "  ∃ P : Polynomial (Polynomial ℚ), P ≠ 0 ∧\n    Polynomial.eval₂\n      (Polynomial.eval₂RingHom (algebraMap ℚ (PowerSeries ℚ))\n        (PowerSeries.X : PowerSeries ℚ))\n      A P = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0c14cf725b3c67fcaa3baf1d54583960f4975c98",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement expresses both hypergeometric parts as rational formal power series and asks for a nonzero polynomial in two indeterminates that vanishes when evaluated at the variable and the full series.",
+      "credit": "Peter Bala posed the conjecture in the ordinary generating function paragraph of the Online Encyclopedia of Integer Sequences. The work of Frits Beukers and Gert Heckman supplies a general criterion for finite hypergeometric monodromy.",
+      "motivation": "The ordinary generating function combines the even and odd terms of a sequence defined by factorials and the gamma function. Its algebraicity asks whether one polynomial relation over the rationals governs the full series.",
+      "statement": "For each nonnegative integer $n$, define\n\n$$\na(n)=\\frac{(9n)!}{(3n)!\\,(2n)!}\n      \\frac{\\Gamma(1+n/2)}{\\Gamma(1+9n/2)},\n\\qquad n=0,1,2,\\ldots .\n$$\n\nWith $z=2^4 3^{12}x^2$, the ordinary generating function is\n\n$$\n\\begin{aligned}\nA(x) &= \\sum_{n\\ge 0}a(n)x^n\\\\\n&= H\\!\\left(\n  (\\tfrac{1}{18},\\tfrac{5}{18},\\tfrac{7}{18},\\tfrac{11}{18},\\tfrac{13}{18},\\tfrac{17}{18}),\n  (\\tfrac14,\\tfrac13,\\tfrac12,\\tfrac23,\\tfrac34);\\,z\\right)\\\\\n&\\quad +512x\\,H\\!\\left(\n  (\\tfrac59,\\tfrac79,\\tfrac89,\\tfrac{10}{9},\\tfrac{11}{9},\\tfrac{13}{9}),\n  (\\tfrac34,\\tfrac56,\\tfrac76,\\tfrac54,\\tfrac32);\\,z\\right).\n\\end{aligned}\n$$\n\nThe hypergeometric series uses the rising factorial convention\n\n$$\nH(\\boldsymbol{\\alpha},\\boldsymbol{\\beta};z)\n={}_6F_5(\\boldsymbol{\\alpha};\\boldsymbol{\\beta};z)\n=\\sum_{m\\ge 0}\n \\frac{\\prod_{i=1}^{6}(\\alpha_i)_m}{m!\\,\\prod_{j=1}^{5}(\\beta_j)_m}z^m,\n\\qquad\n(u)_m=\\prod_{r=0}^{m-1}(u+r),\\quad (u)_0=1.\n$$\n\nBala conjectured that $A(x)$ is algebraic over $\\mathbb{Q}(x)$. Equivalently, show that there exists a nonzero polynomial $P(X,Y)\\in\\mathbb{Q}[X,Y]$ such that $P(x,A(x))=0$ in $\\mathbb{Q}[[x]]$.",
+      "title": "Algebraicity of the ordinary generating function of OEIS A347858"
+    },
+    "zh": {
+      "contribution": "冻结命题用有理形式幂级数表示两部分超几何级数，并要求存在一个非零二元有理系数多项式，代入形式变量和完整生成函数后得到零级数。",
+      "credit": "彼得·巴拉在《整数数列在线百科全书》的普通生成函数段提出此猜想。弗里茨·博伊克斯与格特·赫克曼的工作给出了关于超几何有限单值群的一般判据。",
+      "motivation": "这个数列由阶乘与伽马函数定义，普通生成函数同时收录偶数下标与奇数下标的项。代数性问题询问整个级数是否满足一条有理系数的多项式关系。",
+      "statement": "对每个非负整数 $n$，定义\n\n$$\na(n)=\\frac{(9n)!}{(3n)!\\,(2n)!}\n      \\frac{\\Gamma(1+n/2)}{\\Gamma(1+9n/2)},\n\\qquad n=0,1,2,\\ldots .\n$$\n\n令 $z=2^4 3^{12}x^2$，则普通生成函数为\n\n$$\n\\begin{aligned}\nA(x) &= \\sum_{n\\ge 0}a(n)x^n\\\\\n&= H\\!\\left(\n  (\\tfrac{1}{18},\\tfrac{5}{18},\\tfrac{7}{18},\\tfrac{11}{18},\\tfrac{13}{18},\\tfrac{17}{18}),\n  (\\tfrac14,\\tfrac13,\\tfrac12,\\tfrac23,\\tfrac34);\\,z\\right)\\\\\n&\\quad +512x\\,H\\!\\left(\n  (\\tfrac59,\\tfrac79,\\tfrac89,\\tfrac{10}{9},\\tfrac{11}{9},\\tfrac{13}{9}),\n  (\\tfrac34,\\tfrac56,\\tfrac76,\\tfrac54,\\tfrac32);\\,z\\right).\n\\end{aligned}\n$$\n\n超几何级数采用上升阶乘约定\n\n$$\nH(\\boldsymbol{\\alpha},\\boldsymbol{\\beta};z)\n={}_6F_5(\\boldsymbol{\\alpha};\\boldsymbol{\\beta};z)\n=\\sum_{m\\ge 0}\n \\frac{\\prod_{i=1}^{6}(\\alpha_i)_m}{m!\\,\\prod_{j=1}^{5}(\\beta_j)_m}z^m,\n\\qquad\n(u)_m=\\prod_{r=0}^{m-1}(u+r),\\quad (u)_0=1.\n$$\n\nBala 猜想 $A(x)$ 在 $\\mathbb{Q}(x)$ 上代数。等价地，证明存在非零多项式 $P(X,Y)\\in\\mathbb{Q}[X,Y]$，使得 $P(x,A(x))=0$ 在 $\\mathbb{Q}[[x]]$ 中成立。",
+      "title": "OEIS A347858 普通生成函数的代数性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-234511-EC23-BalaA347858GeneratingFunctionAlgebraicity",
+  "review_scope": {
+    "boundary_cases": "Both parity branch starting values are included. The coefficient at index zero is one, and the coefficient at index one is five hundred and twelve.",
+    "correspondence": {
+      "conclusion": "There exists a nonzero bivariate polynomial with rational coefficients whose evaluation at the formal variable and the ordinary generating function is the zero series.",
+      "correspondence": "Parity gives the two source coefficient branches with their exact rational parameters, scaling and odd prefactor. Clearing denominators equates the existential Lean target with algebraicity.",
+      "definitions": "The sequence uses fractional factorials defined by Gamma. The target gives the equal rational coefficients via the prescribed even and odd hypergeometric expansions.",
+      "hypotheses": "Indices are natural numbers including zero. The two parameter lists have positive lower entries, and the identity concerns rational formal power series.",
+      "reviewer": "site-review-MfhjHe2lNavEIaey5YhXW3AxbO8uOMgzfvGbPTGRvzo",
+      "scope": "The original conjecture concerns the entire series. The same OEIS entry also poses the distinct coefficient integrality and prime power supercongruence conjectures.",
+      "source_statement": "Bala’s OGF paragraph conjectures algebraicity over the rational function field for the full ordinary generating function of OEIS A347858."
+    },
+    "dependencies": "The source comparison uses the Gamma recurrence, the hypergeometric coefficient convention and clearing rational function denominators. The frozen proposition uses only Mathlib definitions.",
+    "domains": "Sequence indices lie in the natural numbers. Coefficients and hypergeometric parameters lie in the rationals, and polynomial evaluation takes place in the rational formal power series ring.",
+    "nonvacuity": "Every denominator used by the series is nonzero on the natural domain. The series has nonzero constant coefficient and the polynomial witness must be nonzero.",
+    "preparer": "site-publication-0c14cf725b3c67fcaa3baf1d54583960f4975c98",
+    "reviewer": "site-review-MfhjHe2lNavEIaey5YhXW3AxbO8uOMgzfvGbPTGRvzo",
+    "source_sha256": "0af82db2812dbbc511818adfa1c23b35aee7aa8ecf025333a93bef318b3d3bd8",
+    "target_digest": "d12d2d73937facbfcc32c32bf26ef67330340bec4cfbec9191781ac215898310"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "Ordinary generating function paragraph in the Formula field of OEIS entry A347858.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala stated the conjecture in the OEIS entry. The finite monodromy criterion of Frits Beukers and Gert Heckman applies to both hypergeometric series in the entry and gives an affirmative answer.",
+    "revision": "0c14cf725b3c67fcaa3baf1d54583960f4975c98",
+    "sha256": "0af82db2812dbbc511818adfa1c23b35aee7aa8ecf025333a93bef318b3d3bd8"
+  },
+  "source_digest": "0af82db2812dbbc511818adfa1c23b35aee7aa8ecf025333a93bef318b3d3bd8",
+  "sources": {
+    "README.md": {
+      "sha256": "0af82db2812dbbc511818adfa1c23b35aee7aa8ecf025333a93bef318b3d3bd8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let rising : ℚ → ℕ → ℚ := fun a n =>\n    Finset.prod (Finset.range n) (fun k => a + (k : ℚ))\n  let hypergeomCoeff : List ℚ → List ℚ → ℕ → ℚ := fun upper lower n =>\n    (upper.map (fun a => rising a n)).prod /\n      ((Nat.factorial n : ℚ) * (lower.map (fun b => rising b n)).prod)\n  let scale : ℚ := 2 ^ 4 * 3 ^ 12\n  let A : PowerSeries ℚ := PowerSeries.mk fun n =>\n    let m := n / 2\n    if n % 2 = 0 then\n      hypergeomCoeff [1 / 18, 5 / 18, 7 / 18, 11 / 18, 13 / 18, 17 / 18]\n        [1 / 4, 1 / 3, 1 / 2, 2 / 3, 3 / 4] m * scale ^ m\n    else\n      512 * hypergeomCoeff [5 / 9, 7 / 9, 8 / 9, 10 / 9, 11 / 9, 13 / 9]\n        [3 / 4, 5 / 6, 7 / 6, 5 / 4, 3 / 2] m * scale ^ m\n  ∃ P : Polynomial (Polynomial ℚ), P ≠ 0 ∧\n    Polynomial.eval₂\n      (Polynomial.eval₂RingHom (algebraMap ℚ (PowerSeries ℚ))\n        (PowerSeries.X : PowerSeries ℚ))\n      A P = 0\n",
+    "state": "preparing",
+    "target_digest": "d12d2d73937facbfcc32c32bf26ef67330340bec4cfbec9191781ac215898310"
+  },
+  "target_id": "proposition"
+}
