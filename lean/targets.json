@@ -24,6 +24,30 @@
           "value": "完整普通生成函数的多项式关系刻画它在有理函数域上的代数性，涵盖偶数下标与奇数下标的系数。"
         }
       },
+      "review": {
+        "boundary_cases": "Both parity branch starting values are included. The coefficient at index zero is one, and the coefficient at index one is five hundred and twelve.",
+        "correspondence": {
+          "conclusion": "There exists a nonzero bivariate polynomial with rational coefficients whose evaluation at the formal variable and the ordinary generating function is the zero series.",
+          "correspondence": "Parity gives the two source coefficient branches with their exact rational parameters, scaling and odd prefactor. Clearing denominators equates the existential Lean target with algebraicity.",
+          "definitions": "The sequence uses fractional factorials defined by Gamma. The target gives the equal rational coefficients via the prescribed even and odd hypergeometric expansions.",
+          "hypotheses": "Indices are natural numbers including zero. The two parameter lists have positive lower entries, and the identity concerns rational formal power series.",
+          "reviewer": "site-review-MfhjHe2lNavEIaey5YhXW3AxbO8uOMgzfvGbPTGRvzo",
+          "scope": "The original conjecture concerns the entire series. The same OEIS entry also poses the distinct coefficient integrality and prime power supercongruence conjectures.",
+          "source_statement": "Bala’s OGF paragraph conjectures algebraicity over the rational function field for the full ordinary generating function of OEIS A347858."
+        },
+        "dependencies": "The source comparison uses the Gamma recurrence, the hypergeometric coefficient convention and clearing rational function denominators. The frozen proposition uses only Mathlib definitions.",
+        "domains": "Sequence indices lie in the natural numbers. Coefficients and hypergeometric parameters lie in the rationals, and polynomial evaluation takes place in the rational formal power series ring.",
+        "evidence": {
+          "audit_sha256": "d4c60e0393e70ec3ac9ad814dd02d1e813d7426107be4f8c7fdc856fd2c95354",
+          "owner_pull_request": 1,
+          "proposal_sha256": "05673d8a081ca0608cb4c3844528fbbe392581c20a5da61ce72b6d7ef847cefe"
+        },
+        "nonvacuity": "Every denominator used by the series is nonzero on the natural domain. The series has nonzero constant coefficient and the polynomial witness must be nonzero.",
+        "preparer": "site-publication-0c14cf725b3c67fcaa3baf1d54583960f4975c98",
+        "reviewer": "site-review-MfhjHe2lNavEIaey5YhXW3AxbO8uOMgzfvGbPTGRvzo",
+        "source_sha256": "0af82db2812dbbc511818adfa1c23b35aee7aa8ecf025333a93bef318b3d3bd8",
+        "target_digest": "d12d2d73937facbfcc32c32bf26ef67330340bec4cfbec9191781ac215898310"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "0c14cf725b3c67fcaa3baf1d54583960f4975c98",
         "sha256": "0af82db2812dbbc511818adfa1c23b35aee7aa8ecf025333a93bef318b3d3bd8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d12d2d73937facbfcc32c32bf26ef67330340bec4cfbec9191781ac215898310"
     }
   }
